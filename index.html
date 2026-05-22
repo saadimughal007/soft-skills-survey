@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSEB Soft Skills Assessment — Participant Survey</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --green: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-mid: #1D9E75;
+    --teal: #5DCAA5;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --pink: #993556;
+    --pink-light: #FBEAF0;
+    --bg: #F7F8F6;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.09);
+    --text: #1a1a18;
+    --muted: #6b6b67;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* LANDING */
+  .landing { max-width: 600px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .pseb-header { background: var(--green); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.5rem; color: #fff; text-align: center; }
+  .pseb-logo { width: 54px; height: 54px; background: rgba(255,255,255,0.18); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+  .pseb-header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .pseb-header p { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+  .badge-row { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.2); border-radius: 99px; padding: 4px 12px; font-size: 11px; }
+  .info-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .info-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--green); }
+  .info-list { list-style: none; }
+  .info-list li { font-size: 13.5px; color: var(--muted); padding: 5px 0; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; gap: 8px; }
+  .info-list li:last-child { border-bottom: none; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { font-size: 13px; font-weight: 500; color: var(--muted); display: block; margin-bottom: 6px; }
+  .form-group input, .form-group select { width: 100%; padding: 10px 14px; border: 0.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; background: var(--card); color: var(--text); outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--green-mid); }
+  .btn-start { width: 100%; background: var(--green); color: #fff; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s; }
+  .btn-start:hover { background: #085041; }
+
+  /* QUIZ */
+  .quiz-wrap { max-width: 680px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; display: none; }
+  .top-bar { background: var(--green); border-radius: var(--radius); padding: 1rem 1.5rem; margin-bottom: 1.25rem; color: #fff; }
+  .top-bar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .top-bar h2 { font-size: 15px; font-weight: 500; }
+  .q-counter { font-size: 13px; opacity: 0.8; }
+  .prog-track { background: rgba(255,255,255,0.2); border-radius: 99px; height: 5px; }
+  .prog-fill { background: #9FE1CB; border-radius: 99px; height: 5px; transition: width 0.4s; }
+  .q-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .mod-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; }
+  .level-tag { float: right; font-size: 11px; color: var(--muted); padding: 3px 8px; border-radius: 4px; background: var(--bg); }
+  .q-num { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.55; margin-bottom: 16px; }
+  .option { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 0.5px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; cursor: pointer; transition: all 0.15s; }
+  .option:hover { background: var(--green-light); border-color: var(--green-mid); }
+  .option.selected { background: var(--green-light); border-color: var(--green-mid); }
+  .option input { margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+  .option-text { font-size: 14px; line-height: 1.45; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+  .btn-nav { padding: 9px 22px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; border: 0.5px solid var(--border); background: var(--card); color: var(--text); transition: background 0.15s; }
+  .btn-nav:hover { background: var(--bg); }
+  .btn-nav.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-nav.primary:hover { background: #085041; }
+  .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+  .warn { background: var(--amber-light); border: 0.5px solid #EF9F27; border-radius: var(--radius-sm); padding: 9px 14px; font-size: 13px; color: #633806; margin-top: 8px; display: none; }
+
+  /* RESULT */
+  .result-wrap { max-width: 680px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; display: none; }
+  .result-hero { background: var(--green); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.25rem; color: #fff; text-align: center; }
+  .ring-wrap { position: relative; width: 130px; height: 130px; margin: 0 auto 1rem; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-inner { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+  .ring-pct { font-size: 30px; font-weight: 700; }
+  .ring-sub { font-size: 11px; opacity: 0.8; }
+  .result-grade { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .result-sub { font-size: 13px; opacity: 0.85; }
+  .res-card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .res-card h3 { font-size: 14px; font-weight: 600; color: var(--green); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+  .mod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .mod-item { background: var(--bg); border-radius: var(--radius-sm); padding: 0.85rem; }
+  .mod-name { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .mod-score { font-size: 18px; font-weight: 600; }
+  .mod-bar-track { height: 4px; background: var(--border); border-radius: 99px; margin-top: 7px; }
+  .mod-bar-fill { height: 4px; border-radius: 99px; transition: width 0.8s ease; }
+  .personality-box { border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .personality-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .personality-desc { font-size: 13px; line-height: 1.6; }
+  .industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .industry-item { border-radius: var(--radius-sm); padding: 0.75rem 1rem; text-align: center; }
+  .industry-name { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .industry-pct { font-size: 20px; font-weight: 700; }
+  .industry-fit { font-size: 11px; margin-top: 2px; }
+  .score-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+  .leg-item { font-size: 11px; padding: 3px 10px; border-radius: 99px; }
+  .participant-info { background: var(--bg); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 13px; color: var(--muted); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pinfo { background: var(--card); border-radius: 4px; padding: 3px 10px; font-size: 12px; }
+  .retake-btn { width: 100%; background: var(--green); color: #fff; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; }
+  .qr-section { text-align: center; padding: 1rem; }
+  .qr-section p { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+  @media (max-width: 480px) {
+    .mod-grid { grid-template-columns: 1fr 1fr; }
+    .industry-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div class="landing" id="landing">
+  <div class="pseb-header">
+    <div class="pseb-logo">PS</div>
+    <h1>Soft Skills Assessment Survey</h1>
+    <p>Six-Day Training Programme — Post-Training Knowledge & Aptitude Evaluation</p>
+    <div class="badge-row">
+      <span class="badge">&#x1F4CD; PSEB Pakistan</span>
+      <span class="badge">20 Questions</span>
+      <span class="badge">~10 Minutes</span>
+      <span class="badge">Personality + Industry Fit</span>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>&#x1F4CB; What This Survey Covers</h3>
+    <ul class="info-list">
+      <li><span class="dot" style="background:#1D9E75"></span>Module 1 — Self Grooming, Executive Presence & Professional Ethics</li>
+      <li><span class="dot" style="background:#185FA5"></span>Module 2 — Communication & Business Writing</li>
+      <li><span class="dot" style="background:#7F77DD"></span>Module 3 — Leadership, Team Building & Emotional Intelligence</li>
+      <li><span class="dot" style="background:#D85A30"></span>Module 4 — Problem Solving, Critical Thinking & Key Account Management</li>
+      <li><span class="dot" style="background:#D4537E"></span>Module 5 — Client Negotiation, Presentation Skills & Career Readiness</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>&#x270D; Enter Your Details</h3>
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input type="text" id="inp-name" placeholder="e.g. Ahmed Ali" />
+    </div>
+    <div class="form-group">
+      <label>Designation / Role *</label>
+      <input type="text" id="inp-role" placeholder="e.g. Software Engineer, Business Analyst" />
+    </div>
+    <div class="form-group">
+      <label>Organization / Company *</label>
+      <input type="text" id="inp-org" placeholder="e.g. Systems Limited, TechXYZ" />
+    </div>
+    <div class="form-group">
+      <label>Your Industry Sector</label>
+      <select id="inp-industry">
+        <option value="">— Select Industry —</option>
+        <option value="IT & Software">IT & Software Development</option>
+        <option value="BPO & Outsourcing">BPO & Outsourcing</option>
+        <option value="Fintech & Banking">Fintech & Banking</option>
+        <option value="E-Commerce">E-Commerce & Digital Retail</option>
+        <option value="Telecom">Telecom & Networks</option>
+        <option value="Startup / Entrepreneurship">Startup / Entrepreneurship</option>
+        <option value="Government / Public Sector">Government / Public Sector</option>
+        <option value="Consulting">Consulting & Advisory</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Begin Assessment &rarr;</button>
+    <div class="warn" id="start-warn">Please fill in your Name, Role, and Organization to proceed.</div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-wrap" id="quiz-area">
+  <div class="top-bar">
+    <div class="top-bar-row">
+      <h2 id="mod-title">Module 1</h2>
+      <span class="q-counter" id="q-counter">1 / 20</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:5%"></div></div>
+  </div>
+  <div id="q-render"></div>
+  <div class="warn" id="q-warn">Please select an answer to continue.</div>
+</div>
+
+<!-- RESULT -->
+<div class="result-wrap" id="result-area">
+  <div class="result-hero" id="result-hero"></div>
+  <div id="result-body"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { mod:"M1", modName:"Self Grooming & Ethics", color:"#1D9E75", bg:"#E1F5EE", level:"Basic", q:"Which of the following BEST describes 'executive presence'?", opts:["Having a corner office and expensive clothes","The ability to inspire confidence and command respect through demeanor and communication","Speaking loudly in meetings to assert authority","Only attending high-level meetings"], ans:1 },
+  { mod:"M1", modName:"Self Grooming & Ethics", color:"#1D9E75", bg:"#E1F5EE", level:"Basic", q:"Professional ethics in the workplace primarily means:", opts:["Following only rules that benefit you","Acting with integrity, honesty, and accountability in all professional situations","Reporting every colleague's mistake to management","Doing the minimum work required to avoid criticism"], ans:1 },
+  { mod:"M1", modName:"Self Grooming & Ethics", color:"#1D9E75", bg:"#E1F5EE", level:"Basic", q:"Which grooming behavior most directly impacts a professional's first impression?", opts:["Wearing the most expensive brand available","Clean, well-fitted attire appropriate to the industry context","Matching the manager's exact style","Wearing bright colors to stand out"], ans:1 },
+  { mod:"M1", modName:"Self Grooming & Ethics", color:"#1D9E75", bg:"#E1F5EE", level:"Intermediate", q:"A colleague asks you to slightly misrepresent data in a client report to make your team look better. The most ethically correct response is:", opts:["Do it — client perception matters more than accuracy","Refuse and suggest presenting actual results constructively while maintaining data integrity","Agree but feel guilty about it","Report the colleague immediately without any discussion"], ans:1 },
+  { mod:"M2", modName:"Communication", color:"#185FA5", bg:"#E6F1FB", level:"Basic", q:"When writing a formal business email, the subject line should be:", opts:["As vague as possible to intrigue the reader","Specific, concise, and reflective of the email's main purpose","Longer than five words for maximum clarity","Omitted if the message is short"], ans:1 },
+  { mod:"M2", modName:"Communication", color:"#185FA5", bg:"#E6F1FB", level:"Basic", q:"Active listening in professional communication means:", opts:["Waiting for your turn to speak while nodding occasionally","Fully concentrating, understanding, responding, and retaining what is being said","Taking extensive notes during every conversation","Repeating every sentence back to the speaker verbatim"], ans:1 },
+  { mod:"M2", modName:"Communication", color:"#185FA5", bg:"#E6F1FB", level:"Intermediate", q:"You need to reject a vendor proposal professionally. Which approach best demonstrates strong business communication?", opts:["Send a one-line 'no thanks' email immediately","Ignore the email — silence communicates rejection","Acknowledge the proposal, express appreciation, give a brief reason, and leave the door open professionally","Ask a junior team member to handle it"], ans:2 },
+  { mod:"M2", modName:"Communication", color:"#185FA5", bg:"#E6F1FB", level:"Intermediate", q:"In formal business writing, passive voice should be:", opts:["Used as often as possible for formality","Avoided entirely in all professional documents","Used sparingly and only when the subject is unknown or to soften criticism","Used only in emails, never in reports"], ans:2 },
+  { mod:"M3", modName:"Leadership & EQ", color:"#534AB7", bg:"#EEEDFE", level:"Basic", q:"Emotional intelligence (EQ) in leadership refers to:", opts:["The ability to suppress all emotions at work","The capacity to recognize, understand, manage, and influence emotions in yourself and others","Only being empathetic to team members","Solving problems using logic over feelings exclusively"], ans:1 },
+  { mod:"M3", modName:"Leadership & EQ", color:"#534AB7", bg:"#EEEDFE", level:"Basic", q:"Which best characterizes a transformational leader?", opts:["One who rewards performance strictly and punishes failure","One who motivates and inspires a team toward a shared vision while encouraging innovation","One who makes all decisions independently to save time","One who delegates every task and has no direct involvement"], ans:1 },
+  { mod:"M3", modName:"Leadership & EQ", color:"#534AB7", bg:"#EEEDFE", level:"Intermediate", q:"A high-performing team member is consistently dismissive of peers' ideas. As a team lead, your MOST effective first step is to:", opts:["Publicly correct their behavior in the next meeting","Ignore it — performance matters more than interpersonal dynamics","Have a private, empathetic conversation acknowledging their strengths while addressing the team impact","Remove them from team discussions immediately"], ans:2 },
+  { mod:"M3", modName:"Leadership & EQ", color:"#534AB7", bg:"#EEEDFE", level:"Expert", q:"Self-regulation as a component of emotional intelligence is MOST accurately demonstrated when a professional:", opts:["Never shows any emotion in any situation","Delays an impulsive reaction, evaluates the situation, and responds aligned with long-term goals and organizational values","Always agrees with senior leaders to avoid conflict","Focuses solely on personal KPIs regardless of team morale"], ans:1 },
+  { mod:"M4", modName:"Problem Solving & KAM", color:"#D85A30", bg:"#FAECE7", level:"Basic", q:"Critical thinking in a professional context primarily involves:", opts:["Criticizing others' ideas in meetings","Objectively analyzing information and evaluating options before making a decision","Acting quickly without overthinking","Relying on past experience alone for every decision"], ans:1 },
+  { mod:"M4", modName:"Problem Solving & KAM", color:"#D85A30", bg:"#FAECE7", level:"Basic", q:"Key Account Management (KAM) is best described as:", opts:["Managing the IT infrastructure of key clients","A strategic approach to managing and growing relationships with an organization's most valuable clients","Assigning junior staff to handle large client complaints","Offering blanket discounts to all clients to retain them"], ans:1 },
+  { mod:"M4", modName:"Problem Solving & KAM", color:"#D85A30", bg:"#FAECE7", level:"Intermediate", q:"Your key client is unsatisfied with a delayed deliverable. Using structured problem-solving, your FIRST step is to:", opts:["Immediately discount the next invoice to compensate","Define and fully understand the root cause of the delay before communicating any solution","Assign blame to the team responsible","Escalate to senior management and wait for their response"], ans:1 },
+  { mod:"M4", modName:"Problem Solving & KAM", color:"#D85A30", bg:"#FAECE7", level:"Expert", q:"A manager claims increasing marketing budget by 20% will guarantee a 40% revenue jump. A professional applying critical thinking would FIRST:", opts:["Accept it — it comes from management","Question the assumptions behind the data, check for correlation vs. causation, and request evidence from comparable scenarios","Reject the idea to demonstrate independent thinking","Forward the data to finance without analysis"], ans:1 },
+  { mod:"M5", modName:"Negotiation & Career", color:"#993556", bg:"#FBEAF0", level:"Basic", q:"The primary objective of client negotiation is:", opts:["Winning maximum concessions at the client's expense","Reaching a mutually beneficial agreement that sustains long-term relationships","Agreeing to all client demands immediately to avoid conflict","Delaying commitments as long as possible"], ans:1 },
+  { mod:"M5", modName:"Negotiation & Career", color:"#993556", bg:"#FBEAF0", level:"Basic", q:"An effective professional presentation should:", opts:["Include as much data as possible on every slide","Have a clear structure: opening, body, and close — with content tailored to the audience's needs","Use complex vocabulary to demonstrate expertise","Rely entirely on memory without visual aids"], ans:1 },
+  { mod:"M5", modName:"Negotiation & Career", color:"#993556", bg:"#FBEAF0", level:"Intermediate", q:"During a client negotiation, the client makes an offer significantly below your target. The best response is:", opts:["Immediately reject and end the meeting","Emotionally counter with your maximum demand","Acknowledge their position, restate your value proposition calmly, and propose a middle-ground based on objective criteria","Accept it to avoid an awkward situation"], ans:2 },
+  { mod:"M5", modName:"Negotiation & Career", color:"#993556", bg:"#FBEAF0", level:"Intermediate", q:"Career readiness in today's IT-driven market primarily requires:", opts:["Only technical certifications — soft skills are secondary","A combination of technical proficiency, communication, adaptability, and a continuous learning mindset","Waiting for a perfect job offer before applying anywhere","Relying entirely on personal connections and avoiding formal applications"], ans:1 },
+];
+
+const PERSONALITIES = [
+  { min:90, title:"The Strategic Leader", icon:"🏆", color:"#0F6E56", bg:"#E1F5EE", desc:"You demonstrate mastery across all dimensions of professional excellence. Your high EQ, strategic thinking, and communication acumen position you as a natural leader and change-maker in any organization. You are ready to mentor others and drive organizational transformation." },
+  { min:75, title:"The Confident Professional", icon:"🎯", color:"#185FA5", bg:"#E6F1FB", desc:"You have strong command of core professional competencies. You communicate with clarity, handle client relationships effectively, and lead with empathy. With focused refinement in a few advanced areas, you are on a clear trajectory toward senior leadership roles." },
+  { min:60, title:"The Emerging Practitioner", icon:"📈", color:"#BA7517", bg:"#FAEEDA", desc:"You show solid foundational knowledge and a developing professional mindset. You understand the 'what' in most situations. The next step is to master the 'how' — applying these skills consistently in real-world, high-pressure scenarios through practice and deliberate reflection." },
+  { min:0, title:"The Aspiring Talent", icon:"🌱", color:"#A32D2D", bg:"#FCEBEB", desc:"You are at the beginning of your soft skills journey — and that is perfectly fine. The awareness you have gained over these six days is your foundation. Revisit each module with your facilitator, seek feedback from peers, and commit to daily practice. Growth here is both achievable and transformative." },
+];
+
+const INDUSTRY_FIT = {
+  "IT & Software": { M1:85, M2:80, M3:88, M4:92, M5:75, tip:"Strong critical thinking and leadership EQ are highest-value in tech environments." },
+  "BPO & Outsourcing": { M1:80, M2:95, M3:85, M4:78, M5:90, tip:"Communication and negotiation are the core competencies that drive BPO career growth." },
+  "Fintech & Banking": { M1:90, M2:85, M3:82, M4:90, M5:88, tip:"Executive presence, ethics, and critical thinking are non-negotiable in financial services." },
+  "E-Commerce": { M1:78, M2:85, M3:80, M4:88, M5:92, tip:"Negotiation, presentation skills, and problem-solving define success in fast-paced e-commerce." },
+  "Telecom": { M1:82, M2:88, M3:85, M4:80, M5:86, tip:"Communication and client management are the pillars of telecom career advancement." },
+  "Startup / Entrepreneurship": { M1:80, M2:88, M3:92, M4:90, M5:95, tip:"All-round soft skills are critical — startups require people who can lead, negotiate, and adapt." },
+  "Government / Public Sector": { M1:92, M2:88, M3:80, M4:82, M5:75, tip:"Professional ethics, grooming, and structured communication are highest priority in the public sector." },
+  "Consulting": { M1:88, M2:90, M3:85, M4:92, M5:95, tip:"Consultants must excel at every soft skill — presentation, negotiation, and critical thinking lead the pack." },
+  "Other": { M1:85, M2:85, M3:85, M4:85, M5:85, tip:"Balanced soft skills are universally valuable across all industries." },
+};
+
+let current = 0;
+let answers = new Array(20).fill(null);
+let participantData = {};
+
+function startQuiz() {
+  const name = document.getElementById('inp-name').value.trim();
+  const role = document.getElementById('inp-role').value.trim();
+  const org = document.getElementById('inp-org').value.trim();
+  if (!name || !role || !org) { document.getElementById('start-warn').style.display='block'; return; }
+  participantData = { name, role, org, industry: document.getElementById('inp-industry').value || "Other" };
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  renderQ(0);
+}
+
+function renderQ(idx) {
+  const q = QUESTIONS[idx];
+  const pct = Math.round(((idx+1)/20)*100);
+  document.getElementById('mod-title').textContent = q.mod + ': ' + q.modName;
+  document.getElementById('q-counter').textContent = (idx+1) + ' / 20';
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('q-warn').style.display = 'none';
+  const lc = { Basic:'#1D9E75', Intermediate:'#BA7517', Expert:'#A32D2D' };
+  document.getElementById('q-render').innerHTML = `
+    <div class="q-card">
+      <div style="margin-bottom:12px;overflow:hidden">
+        <span class="mod-label" style="background:${q.bg};color:${q.color}">${q.mod}: ${q.modName}</span>
+        <span class="level-tag" style="float:right;color:${lc[q.level]}">${q.level}</span>
+      </div>
+      <div class="q-num">Question ${idx+1} of 20</div>
+      <div class="q-text">${q.q}</div>
+      ${q.opts.map((o,i)=>`
+        <label class="option${answers[idx]===i?' selected':''}" id="opt${i}">
+          <input type="radio" name="q" value="${i}" ${answers[idx]===i?'checked':''} onchange="pick(${i})">
+          <span class="option-text"><b>${String.fromCharCode(65+i)}.</b> ${o}</span>
+        </label>`).join('')}
+    </div>
+    <div class="nav-row">
+      <button class="btn-nav" onclick="back()" ${idx===0?'disabled':''}>&#8592; Previous</button>
+      <button class="btn-nav primary" onclick="next()">${idx===19?'Submit Assessment &#x2197;':'Next &#8594;'}</button>
+    </div>`;
+}
+
+function pick(i) {
+  answers[current] = i;
+  document.querySelectorAll('.option').forEach((el,j)=> el.classList.toggle('selected', j===i));
+}
+
+function next() {
+  if (answers[current]===null) { document.getElementById('q-warn').style.display='block'; return; }
+  if (current===19) { showResult(); return; }
+  current++;
+  renderQ(current);
+}
+function back() { if(current>0){ current--; renderQ(current); } }
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('result-area').style.display = 'block';
+
+  let total = 0;
+  let modScores = { M1:{c:0,t:0,name:"Self Grooming & Ethics",color:"#1D9E75"},M2:{c:0,t:0,name:"Communication",color:"#185FA5"},M3:{c:0,t:0,name:"Leadership & EQ",color:"#534AB7"},M4:{c:0,t:0,name:"Problem Solving & KAM",color:"#D85A30"},M5:{c:0,t:0,name:"Negotiation & Career",color:"#993556"} };
+  QUESTIONS.forEach((q,i)=>{
+    modScores[q.mod].t++;
+    if(answers[i]===q.ans){ total++; modScores[q.mod].c++; }
+  });
+  const pct = Math.round((total/20)*100);
+
+  const grade = pct>=90?'Expert':pct>=75?'Advanced':pct>=60?'Intermediate':'Foundation';
+  const gradeColor = pct>=90?'#9FE1CB':pct>=75?'#B5D4F4':pct>=60?'#FAC775':'#F7C1C1';
+  const R=55, C=2*Math.PI*R;
+  const dash=(pct/100)*C;
+
+  document.getElementById('result-hero').innerHTML = `
+    <div class="ring-wrap">
+      <svg viewBox="0 0 130 130" width="130" height="130">
+        <circle cx="65" cy="65" r="${R}" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="10"/>
+        <circle cx="65" cy="65" r="${R}" fill="none" stroke="${gradeColor}" stroke-width="10"
+          stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" stroke-linecap="round"/>
+      </svg>
+      <div class="ring-inner">
+        <div class="ring-pct">${pct}%</div>
+        <div class="ring-sub">${total}/20 correct</div>
+      </div>
+    </div>
+    <div class="result-grade">${grade} Level — ${participantData.name}</div>
+    <div class="result-sub">${participantData.role} · ${participantData.org}</div>`;
+
+  const personality = PERSONALITIES.find(p => pct >= p.min);
+  const industry = participantData.industry;
+  const idata = INDUSTRY_FIT[industry] || INDUSTRY_FIT["Other"];
+
+  const modKeys = ['M1','M2','M3','M4','M5'];
+  const modPcts = modKeys.map(k=>({ key:k, pct:Math.round((modScores[k].c/modScores[k].t)*100), ...modScores[k] }));
+
+  const industryRows = modKeys.map(k=>{
+    const benchmark = idata[k];
+    const participant = modPcts.find(m=>m.key===k).pct;
+    const diff = participant - benchmark;
+    return { key:k, name:modScores[k].name, color:modScores[k].color, benchmark, participant, diff };
+  });
+
+  document.getElementById('result-body').innerHTML = `
+    <div class="participant-info">
+      <span class="pinfo">&#x1F464; ${participantData.name}</span>
+      <span class="pinfo">&#x1F4BC; ${participantData.role}</span>
+      <span class="pinfo">&#x1F3E2; ${participantData.org}</span>
+      <span class="pinfo">&#x1F4CD; ${industry}</span>
+      <span class="pinfo">&#x1F4C5; ${new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'short',year:'numeric'})}</span>
+    </div>
+
+    <div class="res-card">
+      <h3>&#x1F4CA; Score by Module</h3>
+      <div class="mod-grid">
+        ${modPcts.map(m=>`
+          <div class="mod-item">
+            <div class="mod-name">${m.name}</div>
+            <div class="mod-score" style="color:${m.color}">${m.pct}% <span style="font-size:12px;font-weight:400;color:#888">(${m.c}/${m.t})</span></div>
+            <div class="mod-bar-track"><div class="mod-bar-fill" style="width:${m.pct}%;background:${m.color}"></div></div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="res-card">
+      <h3>&#x1F9E0; Personality Profile</h3>
+      <div class="personality-box" style="background:${personality.bg};border-left:4px solid ${personality.color}">
+        <div class="personality-title" style="color:${personality.color}">${personality.icon} ${personality.title}</div>
+        <div class="personality-desc" style="color:#444">${personality.desc}</div>
+      </div>
+      <div class="score-legend">
+        <span class="leg-item" style="background:#E1F5EE;color:#0F6E56">90–100% · Strategic Leader</span>
+        <span class="leg-item" style="background:#E6F1FB;color:#185FA5">75–89% · Confident Professional</span>
+        <span class="leg-item" style="background:#FAEEDA;color:#633806">60–74% · Emerging Practitioner</span>
+        <span class="leg-item" style="background:#FCEBEB;color:#A32D2D">Below 60% · Aspiring Talent</span>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <h3>&#x1F3ED; Industry Fit Analysis — ${industry}</h3>
+      <p style="font-size:13px;color:#888;margin-bottom:14px">&#x1F4A1; ${idata.tip}</p>
+      <div class="industry-grid">
+        ${industryRows.map(r=>{
+          const fit = r.diff>=10?'Above Benchmark':r.diff>=-5?'On Track':'Needs Focus';
+          const fitBg = r.diff>=10?'#E1F5EE':r.diff>=-5?'#E6F1FB':'#FCEBEB';
+          const fitColor = r.diff>=10?'#0F6E56':r.diff>=-5?'#185FA5':'#A32D2D';
+          return `<div class="industry-item" style="background:${fitBg};border:1px solid ${r.color}22">
+            <div class="industry-name" style="color:${r.color}">${r.key}: ${r.name}</div>
+            <div class="industry-pct" style="color:${r.color}">${r.participant}%</div>
+            <div style="font-size:11px;color:#888">Industry benchmark: ${r.benchmark}%</div>
+            <div class="industry-fit" style="background:${fitBg};color:${fitColor};font-weight:600;margin-top:4px">${fit}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="res-card">
+      <h3>&#x1F4AC; Facilitator Note</h3>
+      <p style="font-size:13px;color:#555;line-height:1.7">This assessment reflects knowledge retention and conceptual aptitude after the six-day PSEB Soft Skills Programme. Results should be interpreted in context alongside practical participation, peer feedback, and facilitator observations. Scores below 60% in any module are recommended for targeted coaching.</p>
+    </div>
+
+    <button class="retake-btn" onclick="retake()">&#x21BA; Retake Assessment</button>
+  `;
+}
+
+function retake() {
+  current = 0;
+  answers = new Array(20).fill(null);
+  document.getElementById('result-area').style.display = 'none';
+  document.getElementById('landing').style.display = 'block';
+}
+</script>
+
+<!-- QR CODE SECTION at bottom of landing -->
+<script>
+window.addEventListener('load', function() {
+  const url = window.location.href;
+  const qrDiv = document.createElement('div');
+  qrDiv.className = 'info-card';
+  qrDiv.innerHTML = `<h3>&#x1F4F1; Share This Assessment</h3>
+    <div class="qr-section">
+      <div id="qrcode" style="display:inline-block;padding:10px;background:#fff;border-radius:8px;border:0.5px solid #ddd"></div>
+      <p>Scan QR Code to open on any device</p>
+      <div style="background:#f5f5f3;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:12px;color:#555;word-break:break-all">
+        <strong>Direct Link:</strong><br>${url}
+      </div>
+      <button onclick="navigator.clipboard.writeText('${url}').then(()=>this.textContent='✓ Copied!')" style="margin-top:10px;padding:8px 20px;border-radius:6px;border:0.5px solid #ccc;background:#fff;cursor:pointer;font-size:13px">Copy Link</button>
+    </div>`;
+  document.querySelector('.landing').appendChild(qrDiv);
+  new QRCode(document.getElementById('qrcode'), { text: url, width: 160, height: 160, colorDark: '#0F6E56', colorLight: '#ffffff' });
+});
+</script>
+</body>
+</html>
